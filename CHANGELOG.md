@@ -4,6 +4,10 @@ All notable changes to myTTS are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+
+- The sentence being read is easy to see in the dark theme. Its highlight was so close to the background that it was hard to make out on many screens.
+
 ## [1.0.1] - 2026-11-27
 
 ### Fixed

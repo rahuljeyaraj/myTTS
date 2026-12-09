@@ -361,6 +361,13 @@ The original plan, for reference:
   - An application to the SignPath Foundation for free code signing for open source projects, to remove the SmartScreen warning.
   - Later: the Microsoft Store, which accepts Win32 installers (check the current terms for individual developers).
 
+## After v1.0.1
+
+### Clearer highlight in the dark theme (done)
+
+- The user reported that the dark theme's sentence highlight was hardly visible. `#3a3326` on the `#1c1b19` background had a contrast of 1.38:1. It is now `#5e4a2c`, the accent at about 30 % over the background: 2.04:1 against the background, 1.84:1 against the hover tint, and the text on it stays at 5.70:1 (WCAG AA). The sepia theme is unchanged.
+- `docs/reader-dark.png` and `docs/social-preview.png` were redrawn. The `reader-dark.png` committed in M9 was a blank dark rectangle (4.8 kB), so the README had shown an empty dark screenshot since then; the new one shows the window. The social preview on GitHub is uploaded by hand, so it shows the old colour until the user uploads the new file. `docs/demo.gif` and `docs/demo.mp4` still show the old highlight.
+
 ## Dev environment notes
 
 - The `.venv` uses Python 3.13.17 from the Python install manager (`pymanager install 3.13.17`; its python.exe is `%LOCALAPPDATA%\Python\pythoncore-3.13-64\python.exe`). kokoro-onnx requires Python below 3.14, and the default `python` on the dev machine belongs to PlatformIO, so don't use it.
