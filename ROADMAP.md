@@ -370,9 +370,10 @@ The original plan, for reference:
 
 **1.0.2** (2026-12-09), with only this fix:
 
-- Version 1.0.2 (`1ab21fa`), CI green on Python 3.11 and 3.13. Tag `v1.0.2` on `1ab21fa`; Release workflow green; the draft "myTTS 1.0.2": `myTTS-setup-1.0.2.exe` 44,628,355 bytes, SHA-256 `fec77e18d18597afab9d829061644d5fde6673b0309840dd2d887f8a73e17e4b`; downloaded through the API, `sha256sum -c` passed. **Not published yet: waits for the user's go-ahead.**
+- Version 1.0.2 (`1ab21fa`), CI green on Python 3.11 and 3.13. Tag `v1.0.2` on `1ab21fa`; Release workflow green; the draft "myTTS 1.0.2": `myTTS-setup-1.0.2.exe` 44,628,355 bytes, SHA-256 `fec77e18d18597afab9d829061644d5fde6673b0309840dd2d887f8a73e17e4b`; downloaded through the API, `sha256sum -c` passed.
 - **Installed on the dev PC from the draft:** it had been running myTTS 0.1.0 from source (`install.ps1`, Python 3.10). Silent setup took 14 s: it found the model, removed the `install.ps1` copy (and its process) with `uninstall.ps1 -KeepModel`, and kept the settings (dark theme, the user's `Ctrl+Shift` hotkeys). Apps shows "myTTS 1.0.2" (`mytts_is1`); the Run entry now starts `myTTS.exe --tray`; `--self-test` passes (first sentence in 1.21 s); started in the tray. A silent setup does not start the app when it replaced an `install.ps1` copy (`WasRunning` only comes from `myTTS.exe quit`), so it was started by hand.
 - The old copy's `crash.log` has `Windows fatal exception: code 0x8001010d` entries (`RPC_E_CANTCALLOUT_ININPUTSYNCCALL`). faulthandler reports this COM exception even though it is not fatal: the process kept running after each one.
+- **1.0.2 published** on 2026-12-09 at 03:54 UTC (the user's go-ahead), marked latest; the CHANGELOG date (2026-12-09) stands. Logged out: `releases/latest` goes to `v1.0.2`, and the installer downloaded from `releases/latest/download/` matches `SHA256SUMS.txt` and is byte for byte the one installed on the dev PC.
 
 ## Dev environment notes
 
