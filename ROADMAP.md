@@ -368,6 +368,12 @@ The original plan, for reference:
 - The user reported that the dark theme's sentence highlight was hardly visible. `#3a3326` on the `#1c1b19` background had a contrast of 1.38:1. It is now `#5e4a2c`, the accent at about 30 % over the background: 2.04:1 against the background, 1.84:1 against the hover tint, and the text on it stays at 5.70:1 (WCAG AA). The sepia theme is unchanged.
 - `docs/reader-dark.png` and `docs/social-preview.png` were redrawn. The `reader-dark.png` committed in M9 was a blank dark rectangle (4.8 kB), so the README had shown an empty dark screenshot since then; the new one shows the window. The social preview on GitHub is uploaded by hand, so it shows the old colour until the user uploads the new file. `docs/demo.gif` and `docs/demo.mp4` still show the old highlight.
 
+**1.0.2** (2026-12-09), with only this fix:
+
+- Version 1.0.2 (`1ab21fa`), CI green on Python 3.11 and 3.13. Tag `v1.0.2` on `1ab21fa`; Release workflow green; the draft "myTTS 1.0.2": `myTTS-setup-1.0.2.exe` 44,628,355 bytes, SHA-256 `fec77e18d18597afab9d829061644d5fde6673b0309840dd2d887f8a73e17e4b`; downloaded through the API, `sha256sum -c` passed. **Not published yet: waits for the user's go-ahead.**
+- **Installed on the dev PC from the draft:** it had been running myTTS 0.1.0 from source (`install.ps1`, Python 3.10). Silent setup took 14 s: it found the model, removed the `install.ps1` copy (and its process) with `uninstall.ps1 -KeepModel`, and kept the settings (dark theme, the user's `Ctrl+Shift` hotkeys). Apps shows "myTTS 1.0.2" (`mytts_is1`); the Run entry now starts `myTTS.exe --tray`; `--self-test` passes (first sentence in 1.21 s); started in the tray. A silent setup does not start the app when it replaced an `install.ps1` copy (`WasRunning` only comes from `myTTS.exe quit`), so it was started by hand.
+- The old copy's `crash.log` has `Windows fatal exception: code 0x8001010d` entries (`RPC_E_CANTCALLOUT_ININPUTSYNCCALL`). faulthandler reports this COM exception even though it is not fatal: the process kept running after each one.
+
 ## Dev environment notes
 
 - The `.venv` uses Python 3.13.17 from the Python install manager (`pymanager install 3.13.17`; its python.exe is `%LOCALAPPDATA%\Python\pythoncore-3.13-64\python.exe`). kokoro-onnx requires Python below 3.14, and the default `python` on the dev machine belongs to PlatformIO, so don't use it.
