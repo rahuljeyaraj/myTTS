@@ -4,6 +4,8 @@ All notable changes to myTTS are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-09
+
 ### Fixed
 
 - The sentence being read is easy to see in the dark theme. Its highlight was so close to the background that it was hard to make out on many screens.
@@ -38,7 +40,8 @@ The first public release.
 
 - The first version: offline Kokoro voices, the reader window with sentence highlighting, the read-selection hotkey, the tray icon, settings and `install.ps1`.
 
-[Unreleased]: https://github.com/rahuljeyaraj/myTTS/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/rahuljeyaraj/myTTS/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/rahuljeyaraj/myTTS/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/rahuljeyaraj/myTTS/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/rahuljeyaraj/myTTS/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/rahuljeyaraj/myTTS/releases/tag/v0.1.0
